@@ -298,14 +298,13 @@ def main():
 
     print("✓ OIDC discovery document fetched successfully")
 
-    # Display results
-    print_issuer_info(config)
-    print_oidc_endpoints(config, timeout)
-    print_oidc_capabilities(config)
-
-    # Check best practices
-    checks = check_oidc_best_practices(config)
-    print_best_practices_check(checks)
+    # Display results and Check best practices
+    if config is not None:
+        print_issuer_info(config)
+        print_oidc_endpoints(config, timeout)
+        print_oidc_capabilities(config)
+        checks = check_oidc_best_practices(config)
+        print_best_practices_check(checks)
 
     print("\n" + "=" * 40)
     print("Check complete.\n")
